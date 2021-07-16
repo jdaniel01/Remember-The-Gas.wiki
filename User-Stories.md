@@ -25,4 +25,5 @@ _ I should be able to search for filter my lists/tasks/subtasks based on a numbe
 - I should be notified when a task I've assigned has been completed by a contact.
 - I should be able to add/remove contacts.
 - I should be able to add a location to tasks I create.
-
+- I should be able to log out.
+- I should be able to delete my account.
