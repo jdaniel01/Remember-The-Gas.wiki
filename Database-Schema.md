@@ -1,6 +1,6 @@
 # Database Schema
 
-* Users
+## Users
  - id integer [pk]
  - username string [unique, required]
  - email string [unique, required, email]
@@ -8,7 +8,7 @@
  - photo text
  - share_code string(6-20)
 
-* Collections
+## Collections
  - id integer [pk]
  - owner_id integer [fk, Users.id]
  - name string [required]
@@ -21,7 +21,7 @@
  - lng decimal
  - priority integer (0-3)
 
-* Tasks
+## Tasks
  - id integer [pk]
  - collection_id integer [fk, Collections.id]
  - owner_id integer [fk, Users.id]
@@ -34,7 +34,7 @@
  - lng decimal
  - priority integer (0-3)
 
-* Subtasks
+## Subtasks
  - id integer [pk]
  - task_id integer [fk, Tasks.id]
  - name string [required]
@@ -46,7 +46,7 @@
  - lng decimal
  - priority integer(0-3) 
 
-* Notes
+## Notes
  - id integer [pk]
  - author_id integer [fk, Users.id]
  - task_id integer [fk, Tasks.id]
@@ -54,7 +54,7 @@
  - updated_at timestamp
  - body text [required] 
 
-* Contacts {
+## Contacts {
  - id integer [pk]
  - user_id integer [fk, Users.id]
  - contact_id integer [fk, Users.id]
