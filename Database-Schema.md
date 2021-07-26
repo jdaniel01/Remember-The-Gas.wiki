@@ -4,11 +4,10 @@
  - id integer [pk]
  - username string [unique, required]
  - email string [unique, required, email]
- - hashed_password string(binary, 8-20) [required]
+ - hashed_password string(binary, 8-25) [required]
  - photo text
- - share_code string(6-20)
 
-## Collections
+##Lists
  - id integer [pk]
  - owner_id integer [fk, Users.id]
  - name string [required]
@@ -16,43 +15,17 @@
  - status string
  - start_date datetime 
  - deadline datetime
- - estimate datetime
- - lat decimal
- - lng decimal
  - priority integer (0-3)
 
 ## Tasks
  - id integer [pk]
- - collection_id integer [fk, Collections.id]
- - owner_id integer [fk, Users.id]
+ - list_id integer [fk, Lists.id, required]
+ - owner_id integer [fk, Users.id, required]
  - name string [required]
- - status string
+ - status string [required]
  - start_date datetime
  - deadline datetime
- - estimate datetime
- - lat decimal
- - lng decimal
- - priority integer (0-3)
-
-## Subtasks
- - id integer [pk]
- - task_id integer [fk, Tasks.id]
- - name string [required]
- - status string
- - start_date datetime
- - deadline datetime
- - estimate datetime
- - lat decimal
- - lng decimal
- - priority integer(0-3) 
-
-## Notes
- - id integer [pk]
- - author_id integer [fk, Users.id]
- - task_id integer [fk, Tasks.id]
- - created_at timestamp
- - updated_at timestamp
- - body text [required] 
+ - priority integer (0-3) [required]
 
 ## Contacts {
  - id integer [pk]
@@ -61,7 +34,19 @@
  - status string
  - first_contact datetime
  - last_contact datetime
- - assigned integer
- - on_time integer
- - late integer
- - dnf integer
+
+## Shares {
+ - id integer [pk]
+ - creator_id integer [pk, fk, Users.id]
+ - owner_id integer [pk, fk, Users.id]
+ - list_id integer [pk, fk, Lists.id]
+ - task_id integer [pk, fk, Tasks.id]
+
+## Comments
+ - id integer [pk]
+ - author_id integer [fk, Users.id]
+ - task_id integer [fk, Tasks.id]
+ - list_id integer [fk, Lists.id]
+ - created_at timestamp
+ - updated_at timestamp
+ - body text [required] 
