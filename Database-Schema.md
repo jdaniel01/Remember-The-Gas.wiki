@@ -11,7 +11,6 @@
  - id integer [pk]
  - owner_id integer [fk, Users.id]
  - name string [required]
- - color string
  - status string
  - start_date datetime 
  - deadline datetime
