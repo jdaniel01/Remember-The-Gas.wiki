@@ -7,7 +7,7 @@
  - hashed_password string(binary, 8-25) [required]
  - photo text
 
-##Lists
+## Lists
  - id integer [pk]
  - owner_id integer [fk, Users.id]
  - name string [required]
